@@ -367,7 +367,7 @@ The `metadata` special region allows for flags to be passed to the problem gener
 
 ## Generating RSpec tests for Ruby FPPs
 
-Please skim the [ruby-autograder wiki](https://github.com/ace-lab/ruby-autograder/wiki) to quickly see how it operates.
+Please skim the [ruby-autograder wiki](https://github.com/ace-lab/ruby-autograder/wiki) quickly to see how it operates.
 
 The generator produces a very simple application with the following directory structure:
 ```
