@@ -392,6 +392,6 @@ Note:
 
 
 # `rspecFppGen`
-[Link to the repository](https://github.com/ace-lab/rspec-questionwriter)
+[Link to the repository](https://github.com/ace-lab/rspec-questionwriter)  
 [Link to the wiki](https://github.com/ace-lab/rspec-questionwriter/wiki)
 
