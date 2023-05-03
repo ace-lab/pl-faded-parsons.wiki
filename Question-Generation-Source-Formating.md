@@ -248,3 +248,72 @@ See the regions section for special names like `test` and `question_text`. All n
 ```
 
 will write the single line `3.14159` to `question_name/res/pi.txt`.
+
+## Generating Boilerplate Tests with `generate_test.py`
+
+Most test files for FPP follow the same pattern as the first example, having a suite of tests, each with their own set of inputs.
+The results of applying the reference and student functions to the inputs are used to determine the score for the problem.
+
+The `lib` folder contains a standalone tool called `generate_test.py` that will accept a well-formatted JSON file to create tests.
+Alternatively, providing a json as the `test` region will automatically run the tool and populate the test file with the output.
+These json's can also be imported normally, eg
+``` python
+## import problem_test.json as test ##
+```
+
+The json file must follow this schema:
+``` Python
+{
+    "functionName": str,
+    "tests": list[{
+        "name": str,
+        "points": int,
+        "cases": list[str] # representing fn arguments for each case
+    }]
+}
+```
+Note that each case must be a string of the tuple of the arguments for that case, eg the written out case `foo(2, [2, 3], 'hi')` would be the json case `"(2, [2, 3], 'hi')"`.
+The enclosing parenthesis may also be omitted, so the case `baz("hello")` could be written `"hello"`.
+
+Tuple generator unpacking is also valid for programmatically listing cases.
+Consider the test cases `baz(0, 'a')`, `baz(1, 'b')`, `baz(2, 'c')`, all the way to `baz(25, 'z')`. These cases may be written using tuple unpacking, eg
+``` python
+(i, chr(i + 97)) for i in range(26) # ord('a') == 97
+```
+will generate the cases as tuples, so the json case would read
+``` python
+"*( (i, chr(i + 97)) for i in range(26) )"
+```
+
+### JSON Example
+
+To generate the test file shown in the simple example section, the following json could be provided as the `test` region or saved as a json file and supplied directly to the `generate_test` tool:
+
+``` json
+{
+  "functionName": "is_sublist",
+  "tests": [
+    {
+      "name": "example cases",
+      "points": 2,
+      "inputs": [
+          "['a', 'b', 'c', 'd'], ['b', 'c']",
+          "[1, 2, 3, 4], [4, 3]"
+        ]
+    },
+    {
+      "name": "advanced cases",
+      "points": 8,
+      "inputs": [
+        "[1, 2, 3, 4], [2, 3]",
+        "[1, 2, 3, 4], [3, 2]",
+        "[1, 2, 3, 4], []",
+        "[1, 2, 3, 4], [1, 2, 3, 4]",
+        "[1, 2, 3, 4], [1, 2, 3, 4, 5]"
+      ]
+    }
+  ]
+}
+```
+
+Note that each test became a PLTestCase method with the exact input cases listed.
