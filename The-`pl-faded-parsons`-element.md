@@ -78,7 +78,7 @@ Vertical format:
 
 
 ### Simple `right` format with no pre/post code
-```html
+```xml
 <pl-question-panel>
 <markdown>
 # Add and validate a field on the RottenPotatoes Movie model
@@ -100,7 +100,7 @@ end
 ```
 
 ### Use of vertical (`bottom`) format with pre-code only
-```html
+```xml
 <pl-question-panel>
 <markdown>
 # Implement some of the `Customer` class 
@@ -148,7 +148,7 @@ end
 ```
 
 ### No-code example with pre-text and post-text
-```html
+```xml
 <pl-question-panel>
 <h1>Write a test for the partially implemented Customer class</h1>
 </pl-question-panel>
