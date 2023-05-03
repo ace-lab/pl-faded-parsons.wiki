@@ -1,7 +1,7 @@
 # [The Faded Parsons Element](https://github.com/ace-lab/faded-parsons-element)
 This repository contains the Berkeley Faded Parson's element and is designed to be used as a submodule. 
 
-#### Looking for [element details?](https://github.com/ace-lab/faded-parsons-element/wiki/The-%60pl-faded-parsons%60-element) [how to setup for development?](https://github.com/ace-lab/faded-parsons-element/wiki/Setup) [how to generate questions?](https://github.com/ace-lab/faded-parsons-element/wiki/Question-Generation)
+***Looking for [element details](https://github.com/ace-lab/faded-parsons-element/wiki/The-%60pl-faded-parsons%60-element)? [how to setup for development](https://github.com/ace-lab/faded-parsons-element/wiki/Setup)? [how to generate questions](https://github.com/ace-lab/faded-parsons-element/wiki/Question-Generation)?***
 
 ## Adding to Your Projects
 
