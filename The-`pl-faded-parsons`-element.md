@@ -28,7 +28,7 @@ evaluate the student's answer.
 
 Attribute | Type | Default | Possible Values | Description
 --- | --- | --- | --- | ---
-`language`       | string  | "py"       | "py", "rb" | Language the problem is in, given as the filename extension for files in that language. If `format="bottom"` is specified, this determines what syntax highlighting to apply to the text in `pre-text` and `post-text`.
+`language`       | string  | "py"       | "py", "ruby" | Language the problem is in, given as the filename extension for files in that language. If `format="bottom"` is specified, this determines what syntax highlighting to apply to the text in `pre-text` and `post-text`.
 `format`         | string  | "right" | "right", "bottom", "no-code" | Specifies where the submission box for lines is placed relative to the source tray. If `no-code` is specified, the source tray is hidden and the lines are put into the submission box. If using `bottom` or `no-code`, the `pre-text` and `post-text` sub-fields may be provided as child elements of `pl-faded-parsons` to precede or succeed the submission box with formatted code. If you use either of these fields, the lines scrambled to the student must be in a child element called `code-lines` (see below example) or in `code_lines.py` (see "Provided code lines" above).
 `line-order`     | string  | "alpha"    | "alpha", "random", "fixed" | How to display the lines of code to the student: `alpha` (alphabetical order), `fixed` (in the order they are provided), or `random`.
 `partial-credit` | boolean | false      | "false", "true" | Whether to give partial credit; see below.
@@ -76,33 +76,17 @@ Vertical format:
 
 ## Example implementations
 
-```html
+
+### Simple `right` format with no pre/post code
+```
 <pl-question-panel>
 <markdown>
 # Add and validate a field on the RottenPotatoes Movie model
-
-The MPAA rating PG-13 was introduced in 1984.  Enhance the Movie class to 
-check that the "PG-13" rating is only accepted as valid if the movie was 
-released on or after 1-Jan-1984.
-
-Recall that:
-
-* `validate :my_validation_method` calls the instance method 
-  my_validation_method on the model object to be validated
-
-* The `release_date` attribute is a Ruby Time object; these can be compared 
-  directly using <=>, <, >, etc. You can create a Time object from a date 
-  string by saying Time.parse("1/1/1984"). You can assume the release_date 
-  is always valid.
-
-* Calling `errors.add(:field, "message")` on the model object to be validated 
-  adds a validation error associated with the attribute named field, with the 
-  explanatory message message; for example, `errors.add(:title, "cannot be 
-  blank")`
+...
 </markdown>
 </pl-question-panel>
 
-<pl-faded-parsons>
+<pl-faded-parsons language="ruby">
 class Movie < ActiveRecord::Base
   validate :rating_consistent_with_date
   def !BLANK()
@@ -115,6 +99,77 @@ end
 </pl-faded-parsons>
 ```
 
+### Use of vertical (`bottom`) format with pre-code only
+```
+<pl-question-panel>
+<markdown>
+# Implement some of the `Customer` class 
+...
+</pl-question-panel>
+<pl-faded-parsons format="bottom" language="ruby">
+<pre-text>
+class GiftCard
+  attr_reader :balance, :error
+  def initialize(balance)
+    if balance < 0
+      raise ArgumentError.new("New gift card cannot have negative balance")
+    end
+    @balance = balance
+    @error = nil
+  end
+  def withdraw(amount)
+    if @balance >= amount
+      @balance -= amount
+    else
+      @error = "Insufficient balance"
+      return nil
+    end
+  end
+end
+</pre-text>
+<code-lines>
+class Customer
+  attr_accessor :name, :gift_card
+  def initialize(name, gift_card=nil)
+    @gift_card = gift_card
+    @name = name
+  end
+  def pay(amount)
+    if gift_card.withdraw(amount)
+      self.notify("payment successful")
+    else
+      self.notify("purchase cannot be completed")
+    end
+  end
+end
+</code-lines>
+</pl-faded-parsons>
+```
+
+### No-code example with pre-text and post-text
+```
+<pl-question-panel>
+<h1>Write a test for the partially implemented Customer class</h1>
+</pl-question-panel>
+
+<pl-faded-parsons format="no-code" language="ruby">
+<pre-text>
+describe Customer do
+  it 'notifies the customer of a successful payment' do
+</pre-text>
+<code-lines>
+  @loaded_gift_card = double('gift_card') #0given
+  allow(@loaded_gift_card).to receive(:!BLANK).and_return(true)
+  @customer = !BLANK.new('Student', @loaded_gift_card)
+  expect(!BLANK).to receive(:!BLANK).with("payment successful")
+  @customer.!BLANK(10)
+</code-lines>
+<post-text>
+  end
+end
+</post-text>
+</pl-faded-parsons>
+```
 
 ## See also
 
