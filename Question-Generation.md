@@ -367,7 +367,29 @@ The `metadata` special region allows for flags to be passed to the problem gener
 
 ## Generating RSpec tests for Ruby FPPs
 
-TODO:
+Please skim the [ruby-autograder wiki](https://github.com/ace-lab/ruby-autograder/wiki) to quickly see how it operates.
+
+The generator produces a very simple application with the following directory structure:
+```
+app/
+|
++-- vendor/              < the locally installed gems
++-- spec/
+|   |   script_spec.rb   < the file the ## test ## field is written to
+|
+|   Gemfile              < Basic Gemfile with only `rspec` and `json` gems 
+|   Gemfile.lock
+|   script.rb            < the file that the student submission will write to
+```
+
+This is then passed to the autograder above along with submissions normally.
+Note:
+* the `## test ##` field does not need to import the student submission, that is handled by the generator.
+* You can overwrite the Gemfile to include additional gems by using the additional field `## tests/app/Gemfile ##`
+  * Note there is no function to append to the file, only overwrite it wholly
+* the installation of gems locally uses the shell command `bundle package`, so ensure that the version of ruby, 
+  bundler, and rspec you have written the problem in is available through the shell (rvm works well for this). 
+
 
 # `rspecFppGen`
 [Link to the repository](https://github.com/ace-lab/rspec-questionwriter)
