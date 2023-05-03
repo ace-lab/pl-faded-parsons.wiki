@@ -74,11 +74,11 @@ Vertical format:
 ```
 
 
-#### Example implementations
+## Example implementations
 
 
 
 
-#### See also
+## See also
 
 - [`pl-order-blocks` for simple/non-coding problems involving putting things in order](#pl-order-blocks)
