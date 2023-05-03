@@ -6,6 +6,8 @@ The element outputs:
   `data["submitted_answers"]["starter-code-order"]`, and `data["submitted_answers"]["parsons-solution-order"]`
   * these provide the lines and associated metadata that the student submitted, left in the source tray, 
     and put in the submission tray respectively
+  * note that `student-parsons-solution` is the data itself, whereas `submission-lines` and `parsons-solution-order` 
+    is are strings that when escaped evaluate to JSON that contain their data.
 * a 'file' (i.e. an entry in `data["submitted_answers"]["_files"]`) named `user_code.py` that has the 
   contents of `data["submitted_answers"]["student-parsons-solution"]` in the (prairielearn standard) base64 format.
 
