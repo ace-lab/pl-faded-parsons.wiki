@@ -43,7 +43,7 @@ file should eventually go in `PrairieLearn:PrairieLearn/docs/elements/pl-faded-p
 ![](elements/pl-faded-parsons.png)
 
 Horizontal format:
-```html
+```xml
 <pl-question-panel>
   The problem prompt and description of the question goes here.
 </pl-question-panel>
@@ -55,7 +55,7 @@ Horizontal format:
 ```
 
 Vertical format:
-```html
+```xml
 <pl-question-panel>
   The problem prompt and description of the question goes here.
 </pl-question-panel>
