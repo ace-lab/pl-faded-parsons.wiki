@@ -7,6 +7,9 @@ ability to write _software tests_, see [rspecFppGen](#rspecFppGen).
 
 ## Source File Formatting
 
+Note that all the following content works for ruby as well (excluding tests), just name your file with 
+the `.rb` extension.
+
 ### Usable Files
 
 Any file following the semantic rules (see below) may be provided, but the tool will only auto-detect python files.
@@ -258,7 +261,7 @@ See the regions section for special names like `test` and `question_text`. All n
 
 will write the single line `3.14159` to `question_name/res/pi.txt`.
 
-## Generating Boilerplate Tests with `generate_test.py`
+## Generating Python Boilerplate Tests with `generate_test.py`
 
 Most test files for FPP follow the same pattern as the first example, having a suite of tests, each with their own set of inputs.
 The results of applying the reference and student functions to the inputs are used to determine the score for the problem.
@@ -361,6 +364,10 @@ The `metadata` special region allows for flags to be passed to the problem gener
      - `string`: A delimiter to use in place of `?`
      - `{ "start": string, "end": string }`: Delimiters used to indicate the start and end of a blank
      - `{ "pattern": regex_string }`: a string regular expression pattern that captures the content of blanks. It must capture exactly one group, and cannot match the empty string.
+
+## Generating RSpec tests for Ruby FPPs
+
+TODO:
 
 # `rspecFppGen`
 [Link to the repository](https://github.com/ace-lab/rspec-questionwriter)
