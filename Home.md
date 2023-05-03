@@ -18,6 +18,9 @@ From the top-level of your directory run:
 ``` bash
 git submodule update --remote ./elements/pl-faded-parsons/
 ```
+
+----
+
 The element is based on the work of [Nathaniel
 Weinman](https://www.cs.berkeley.edu/~nweinman) at UC Berkeley. With contributions
 from:
