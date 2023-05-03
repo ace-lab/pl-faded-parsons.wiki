@@ -1,4 +1,4 @@
-If writing a Python or Ruby FPP, we highly recommend using the respective [generator]() to automatically produce the files necessary for the external autograders.
+If writing a Python or Ruby FPP, we highly recommend using the respective [generator](https://github.com/ace-lab/faded-parsons-element/wiki/Question-Generation) to automatically produce the files necessary for the external autograders.
 
 The element outputs:
 * the student submission as a single string in `data["submitted_answers"]["student-parsons-solution"]` 
