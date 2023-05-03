@@ -15,27 +15,16 @@ evaluate the student's answer.
   * This should be the code that will be scrambled and shown to the student, 
     including `!BLANK` wherever a blank should occur (so technically these lines 
     are not valid Python/Ruby). Order doesn't matter. 
-  * If a line has a comment of the form `#0given`, this means that that line should pre-populate the "solution" box at indent level zero (no
-indent; subsequent indent levels are 1, 2, etc.)
+  * If a line has a comment of the form `#0given`, this means that that line 
+    should pre-populate the "solution" box at indent level zero (no indent; 
+    subsequent indent levels are 1, 2, etc.)
+* The solution must be provided in `solution` (no extension) directly under the
+  question directory. This can be rendered, as part of a `pl-answer-panel` (this
+  is the default behavior) or similar feedback mechanism.
+  * You can additionally provide comments/notes in Markdown to be shown along 
+    with the reference solution in `solution_notes.md` 
 
-* `test.py` - test cases to run against student code, with the single
-entry point `test()`.  TBD we have to talk about how the grader generates output.
-If we use the existing PL external Python grader (would be nice if it
-just worked), it must generate its results in [this
-format](https://prairielearn.readthedocs.io/en/latest/externalGrading/#grading-result). 
-TBD can we control which test cases get run in  `test()` so we can
-have (eg) hidden cases for exams, to be used after the student has
-used the "basic" test cases for debugging?
-
-* `solution.py` - This is what's shown to students on the solution
-page for the problem if appropriate, but it doesn't affect
-autograding.  This can be rendered, eg, as part of a
-`pl-answer-panel` or similar feedback mechanism.
-
-* `solution_notes.md` - If present, these comments/notes are displayed
-along with the reference solution.  Markdown is allowed.
-
-#### Attributes
+## Attributes
 
 Attribute | Type | Default | Possible Values | Description
 --- | --- | --- | --- | ---
@@ -46,7 +35,7 @@ Attribute | Type | Default | Possible Values | Description
 `answers-name`   | string  | "fp"       | any `string` | Name of answers dict, only matters if >1 Faded Parsons element in same question
 
 
-#### Sample element
+## Sample element
 
 TBD: replace this with a screenshot of the element in action; the png
 file should eventually go in `PrairieLearn:PrairieLearn/docs/elements/pl-faded-parsons.png`
