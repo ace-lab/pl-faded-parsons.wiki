@@ -8,7 +8,7 @@ You may optionally install [a local PrairieLearn clone](https://github.com/Prair
 
 ### PrairieLearn Directory Structure
 
-Your codebase should be structured like this:
+Your codebase should be structured like this (we recommend using the [pl-ucb-csxxx](https://github.com/ace-lab/pl-ucb-csxxx) repo as a template for the other files possibly required by prairielearn):
 ```
 root-course-directory
 |   ...
