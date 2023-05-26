@@ -7,8 +7,8 @@ ability to write _software tests_, see [rspecFppGen](#rspecFppGen).
 
 ## Source File Formatting
 
-Note that all the following content works for ruby as well (excluding tests), just name your file with 
-the `.rb` extension.
+Note that all the following content works for ruby as well (excluding content regarding autograding -- 
+see the [relevant section](#Generating-RSpec-tests-for-Ruby-FPPs)), just name your file with the `.rb` extension.
 
 ### Usable Files
 
