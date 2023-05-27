@@ -364,6 +364,7 @@ The `metadata` special region allows for flags to be passed to the problem gener
      - `string`: A delimiter to use in place of `?`
      - `{ "start": string, "end": string }`: Delimiters used to indicate the start and end of a blank
      - `{ "pattern": regex_string }`: a string regular expression pattern that captures the content of blanks. It must capture exactly one group, and cannot match the empty string.
+   - `"autograder": str` is equivalent to adding a file extension to the source file to specify an autograder. This can be any of `rb`, `py`, etc.
 
 ## Generating RSpec tests for Ruby FPPs
 
