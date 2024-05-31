@@ -23,10 +23,10 @@ git submodule update --remote ./elements/pl-faded-parsons/
 
 ----
 
-The element is based on the work of [Nathaniel
-Weinman](https://www.cs.berkeley.edu/~nweinman) at UC Berkeley with contributions
-from:
-- Logan Caraco [gh](https://www.github.com/SybelBlue)
-- Nelson Lojo  [gh](https://www.github.com/nelson-lojo)
+The element is the product of the work of 
+- Serena Caraco [github](https://www.github.com/SybelBlue)
+- Nelson Lojo [github](https://www.github.com/nelson-lojo) [linkedin](https://www.linkedin.com/in/nelson-lojo)
+- Nathaniel (Weinman)
+Gainsboro during his PhD @ UC Berkeley [linkedin](https://www.linkedin.com/in/nate-gainsboro) [google scholar](https://scholar.google.com/citations?user=OlvIQyoAAAAJ&hl=en)
 
 See the pages on the right for more information on using the element.
