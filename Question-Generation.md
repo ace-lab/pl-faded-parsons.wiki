@@ -241,6 +241,17 @@ def square_color(pos): #0given
 # tests down here ...
 ```
 
+#### Generating Descriptions of the Setup Functions
+
+If you are writing in Python 3 and include the `--parse` flag, fppgen will parse the code and generate a description complete with given types and documentation as part of the prompt. For example, running with the parse flag tacks the following code in the resulting `pl-question-panel`:
+``` md
+<markdown>
+### Provided
+ - `to_coordinates: python fn(str) -> tuple[int, int]`, turns a file-and-rank string and turns it into an (int, int),<br>eg 'a1' -> (0, 0), 'd6' -> (3, 5)
+</markdown>
+```
+
+
 ### Import Regions and Custom Regions
 
 Note that is possible to direct imports at previously generated files to effectively prevent the tool from over-writing data, eg
