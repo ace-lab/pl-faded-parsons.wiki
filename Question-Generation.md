@@ -1,4 +1,4 @@
-# [`generate_fpp.py`](https://github.com/ace-lab/faded-parsons-element/blob/main/generate_fpp.py)
+# [`fppgen`](https://github.com/ace-lab/faded-parsons-element/blob/main/fppgen/__main__.py)
 
 This is the tool used to generate FPPs that involve the student constructing a function/class that will
 be tested by instructor written tests. If you would like to generate questions that test the student's
